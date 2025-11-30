@@ -43,6 +43,21 @@ export interface Category {
   products: Product[];
 }
 
+export interface CategoryUpsert {
+  id?: string;
+  name: string;
+  slug?: string;
+  description?: string;
+  isActive?: boolean;
+}
+
+export const categoryUpsertSchemaRequest = z.object({
+  name: z.string().min(2).max(100),
+  slug: z.string().min(2).max(100).optional(),
+  description: z.string().min(2).max(255).optional(),
+  isActive: z.boolean().default(true),
+});
+
 export interface Product {
   id: string;
   createdAt: Date;
