@@ -34,6 +34,8 @@ model ProductColor {
   hex         String
   isActive    Boolean  @default(true) @map("is_active")
 
+  products Product[] @relation("ProductColorProduct")
+
   @@map("product_colors")
 }
 
@@ -46,5 +48,26 @@ model Category {
   description String?
   isActive    Boolean  @default(true) @map("is_active")
 
+  products Product[]
+
   @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  stock       Int      @default(0)
+  slug        String   @unique
+  categoryId  String   @map("category_id")
+  imageUrl    String   @map("image_url")
+  isActive    Boolean  @default(true) @map("is_active")
+
+  colors   ProductColor[] @relation("ProductColorProduct")
+  category Category       @relation(fields: [categoryId], references: [id])
+
+  @@map("products")
 }
