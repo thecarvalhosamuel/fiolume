@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "cross-env NODE_ENV=development tsx watch src/http/server.ts",
-    "db:generate": "prisma migrate dev",
+    "db:generate": "cross-env NODE_ENV=development prisma migrate dev",
     "db:migrate": "cross-env NODE_ENV=development prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
