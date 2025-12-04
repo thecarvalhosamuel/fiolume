@@ -64,6 +64,7 @@ export interface Product {
   updatedAt: Date;
   name: string;
   description: string | null;
+  color_id: string;
   price: number;
   stock: number;
   slug: string;
@@ -74,3 +75,29 @@ export interface Product {
   colors: ProductColor[];
   category: Category;
 }
+
+export interface ProductUpsert {
+  id?: string;
+  name: string;
+  slug?: string;
+  description?: string | null;
+  price: number;
+  stock?: number;
+  categoryId: string;
+  colorId: string;
+  imageUrl?: string | null;
+  isActive?: boolean;
+}
+
+export const productUpsertSchemaRequest = z.object({
+  id: z.uuid().optional(),
+  name: z.string().min(2).max(100),
+  description: z.string().min(2).max(255).optional(),
+  price: z.number().min(0),
+  stock: z.number().default(0),
+  slug: z.string().min(2).max(100).optional(),
+  categoryId: z.uuid(),
+  colorId: z.uuid(),
+  imageUrl: z.url().optional(),
+  isActive: z.boolean().default(true),
+});
