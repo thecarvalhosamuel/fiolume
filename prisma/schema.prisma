@@ -34,7 +34,7 @@ model ProductColor {
   hex         String
   isActive    Boolean  @default(true) @map("is_active")
 
-  products Product[] @relation("ProductColorProduct")
+  products Product[]
 
   @@map("product_colors")
 }
@@ -65,9 +65,10 @@ model Product {
   categoryId  String   @map("category_id")
   imageUrl    String   @map("image_url")
   isActive    Boolean  @default(true) @map("is_active")
+  colorId     String   @map("color_id")
 
-  colors   ProductColor[] @relation("ProductColorProduct")
-  category Category       @relation(fields: [categoryId], references: [id])
+  color    ProductColor @relation(fields: [colorId], references: [id])
+  category Category     @relation(fields: [categoryId], references: [id])
 
   @@map("products")
 }
