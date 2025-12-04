@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/libs/prisma/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+
+  @@map("users")
+}
+
+model ProductColor {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  name        String
+  slug        String   @unique
+  description String?
+  hex         String
+  isActive    Boolean  @default(true) @map("is_active")
+
+  products Product[] @relation("ProductColorProduct")
+
+  @@map("product_colors")
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  name        String
+  slug        String   @unique
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  stock       Int      @default(0)
+  slug        String   @unique
+  categoryId  String   @map("category_id")
+  imageUrl    String   @map("image_url")
+  isActive    Boolean  @default(true) @map("is_active")
+
+  colors   ProductColor[] @relation("ProductColorProduct")
+  category Category       @relation(fields: [categoryId], references: [id])
+
+  @@map("products")
+}
